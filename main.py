@@ -48,8 +48,8 @@ day_list = [
     "Saturday",
     "Sunday",
 ]
-
-check_in_duration = df["Check-In Time"].describe(datetime_is_numeric=True)
+# datetime_is_numeric causes errors and is unnecessary since this variable is not used elsewhere 
+check_in_duration = df["Check-In Time"].describe()
 
 all_departments = df["Department"].unique().tolist()
 wait_time_inputs = [
@@ -553,7 +553,8 @@ app.layout = html.Div(
                     children=[
                         html.B("Patient Wait Time and Satisfactory Scores"),
                         html.Hr(),
-                        html.Div(id="wait_time_tabel", children=initialize_table()),
+                        # wait_time_table type caused error in app
+                        html.Div(id="wait_time_table", children=initialize_table()),
                     ],
                 ),
             ],
@@ -709,4 +710,6 @@ def update_table(start, end, clinic, admit_type, heatmap_click, reset_click, *ar
 
 # Run the server
 if __name__ == "__main__":
-    app.run_server(debug=True)
+    # run_server has been replaced with just run
+    # added port parameter to change active port
+    app.run(debug=True, port=10030)
